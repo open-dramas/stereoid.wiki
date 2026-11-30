@@ -10,9 +10,9 @@ Stereoid is the Harmony Scientific Workbench for preparing ocean scenes, simulat
 
 ## Workflows at a glance
 
-![Forward model processing chain](https://github.com/open-dramas/stereoid/raw/master/docs/images/L1_flowchart.jpg)
+<img src="https://github.com/open-dramas/stereoid/raw/master/docs/images/L1_flowchart.jpg" alt="Forward model processing chain" width="60%">
 
-![Retrieval processing chain](https://github.com/open-dramas/stereoid/raw/master/docs/images/L2_flowchart.jpg)
+<img src="https://github.com/open-dramas/stereoid/raw/master/docs/images/L2_flowchart.jpg" alt="Retrieval processing chain" width="60%">
 
 The CLI and `RUN_SWB_MAIN.py` are alternate launchers. For a given workflow they call the same orchestration function, so the computational path is the same.
 
