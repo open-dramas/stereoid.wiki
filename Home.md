@@ -12,11 +12,9 @@ Stereoid is the Harmony Scientific Workbench for preparing ocean scenes, simulat
 
 ### Forward model
 
-
 <img src="https://github.com/open-dramas/stereoid/raw/master/docs/images/L1_flowchart.jpg" alt="Forward model processing chain" width="60%">
 
 ### Retrieval
-
 
 <img src="https://github.com/open-dramas/stereoid/raw/master/docs/images/L2_flowchart.jpg" alt="Retrieval processing chain" width="60%">
 
