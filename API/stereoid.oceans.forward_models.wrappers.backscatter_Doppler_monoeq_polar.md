@@ -6,7 +6,7 @@
 def backscatter_Doppler_monoeq_polar(S, k, phi, phi_w, obs_geo_me_angles, obs_geo_angles, U_mean, k_p, pol, degrees=True, k_r=0, u10_local=0, S_q=None)
 ```
 
-Defined in [`stereoid/oceans/forward_models/wrappers.py`, line 176](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/forward_models/wrappers.py#L176)
+Defined in [`stereoid/oceans/forward_models/wrappers.py`, line 179](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/forward_models/wrappers.py#L179)
 
 Evaluate monostatic-equivalent backscatter and Doppler for a polar spectrum.
 

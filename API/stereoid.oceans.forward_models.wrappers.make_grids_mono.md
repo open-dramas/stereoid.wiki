@@ -3,17 +3,18 @@
 *function* · **Workflows:** Forward model
 
 ```python
-def make_grids_mono(shape: np.ndarray, list_key: Optional[list] = LIST_MONO)
+def make_grids_mono(shape: np.ndarray, list_key: Optional[list] = LIST_MONO, dop_list_key: Optional[list] = LIST_MONO_DOP)
 ```
 
-Defined in [`stereoid/oceans/forward_models/wrappers.py`, line 18](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/forward_models/wrappers.py#L18)
+Defined in [`stereoid/oceans/forward_models/wrappers.py`, line 19](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/forward_models/wrappers.py#L19)
 
 Allocate monostatic backscatter and Doppler component grids.
 
 #### Parameters
 
 - **shape** (sequence[int]): Scene dimensions for each output grid.
-- **list_key** (list[str], optional): Component names to allocate; defaults to `LIST_MONO`.
+- **list_key** (list[str], optional): Backscatter component names to allocate; defaults to `LIST_MONO`.
+- **dop_list_key** (list[str], optional): Doppler component names to allocate; defaults to `LIST_MONO_DOP`.
 
 #### Returns
 
@@ -34,7 +35,7 @@ Shortest route from the workflow entry point to this function.
 <details><summary>Show source</summary>
 
 ```python
-def make_grids_mono(shape:np.ndarray, list_key: Optional[list]=LIST_MONO):
+def make_grids_mono(shape:np.ndarray, list_key: Optional[list]=LIST_MONO, dop_list_key: Optional[list]=LIST_MONO_DOP):
     """Allocate monostatic backscatter and Doppler component grids.
 
     Parameters
@@ -42,7 +43,9 @@ def make_grids_mono(shape:np.ndarray, list_key: Optional[list]=LIST_MONO):
     shape : sequence[int]
         Scene dimensions for each output grid.
     list_key : list[str], optional
-        Component names to allocate; defaults to ``LIST_MONO``.
+        Backscatter component names to allocate; defaults to ``LIST_MONO``.
+    dop_list_key : list[str], optional
+        Doppler component names to allocate; defaults to ``LIST_MONO_DOP``.
 
     Returns
     -------
@@ -56,8 +59,9 @@ def make_grids_mono(shape:np.ndarray, list_key: Optional[list]=LIST_MONO):
     d_grd = {}
     # monostatic (completely unnecessary, but okay)
     for key in list_key:
-        d_grd[key] = np.zeros(shape)
         s_grd[key] = np.zeros(shape)
+    for key in dop_list_key:
+        d_grd[key] = np.zeros(shape)
     q = np.zeros(shape)  # fraction of surface covered by breakers
     return s_grd, d_grd, q
 ```

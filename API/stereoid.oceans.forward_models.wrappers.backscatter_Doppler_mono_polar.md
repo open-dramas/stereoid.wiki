@@ -6,7 +6,7 @@
 def backscatter_Doppler_mono_polar(S, k, phi, phi_w, obs_geo, U_mean, k_p, k_r, degrees=True, u10_local=0, pol='V', S_q=None)
 ```
 
-Defined in [`stereoid/oceans/forward_models/wrappers.py`, line 77](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/forward_models/wrappers.py#L77)
+Defined in [`stereoid/oceans/forward_models/wrappers.py`, line 81](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/forward_models/wrappers.py#L81)
 
 Evaluate monostatic backscatter and Doppler for a polar wave spectrum.
 
@@ -29,7 +29,7 @@ Evaluate monostatic backscatter and Doppler for a polar wave spectrum.
 
 - **tuple[dict, dict, float]**: Backscatter components, Doppler components, and wave-breaking fraction.
 
-The wrapper combines the selected polarimetric backscatter and DopRIM models into component dictionaries for one monostatic observation. The cross-pol Bragg Doppler is the Bragg phase speed plus the VV long-wave term rescaled to the cross-pol tilt MTF.
+The wrapper combines the selected polarimetric backscatter and DopRIM models into component dictionaries for one monostatic observation. The Doppler components are the velocities of each scattering term on its own, not weighted by their NRCS fraction, as in [`backscatter_Doppler_monoeq_polar`](stereoid.oceans.forward_models.wrappers.backscatter_Doppler_monoeq_polar). Both `Bragg_vv` and `Bragg_hh` are returned; the `Bragg` NRCS is for the transmit polarization `pol`. The cross-pol Bragg Doppler is the Bragg phase speed plus the VV long-wave term rescaled to the cross-pol tilt MTF.
 
 ## Call path
 
@@ -90,6 +90,10 @@ def backscatter_Doppler_mono_polar(S, k, phi, phi_w, obs_geo, U_mean, k_p, k_r, 
 
     The wrapper combines the selected polarimetric backscatter and DopRIM
     models into component dictionaries for one monostatic observation. The
+    Doppler components are the velocities of each scattering term on its own,
+    not weighted by their NRCS fraction, as in
+    ``backscatter_Doppler_monoeq_polar``. Both ``Bragg_vv`` and ``Bragg_hh`` are
+    returned; the ``Bragg`` NRCS is for the transmit polarization ``pol``. The
     cross-pol Bragg Doppler is the Bragg phase speed plus the VV long-wave
     term rescaled to the cross-pol tilt MTF.
     """
@@ -99,23 +103,16 @@ def backscatter_Doppler_mono_polar(S, k, phi, phi_w, obs_geo, U_mean, k_p, k_r, 
     sigma_los, dsigmadth, qt = backscatter_Kudry2023_polar(S, k, phi, phi_w=phi_w, theta=obs_geo.inc_m, u_10=U_mean, k_r=k_r, S_q=S_q)
     s_brcr, s_wbcr, Mt_brcr = backscatter.backscatter_crosspol_polar(S, k, phi, k_r, k_p, theta=obs_geo.inc_m, u_10=U_mean, return_dsigmadth=True)
 
-    s_sp=sigma_los[0]
     s_br=sigma_los[1] if pol.upper() == "V" else sigma_los[2]
-    s_wb=sigma_los[3]
 
     # PC: added cross-pol bragg, which was not being returned for some reason
     s_mono = {
-        'Bragg': s_br, 
-        'specular': sigma_los[0], 
+        'Bragg': s_br,
+        'specular': sigma_los[0],
         'wave_breaking': sigma_los[3],
-        'Bragg_cross': s_brcr, 
+        'Bragg_cross': s_brcr,
         'wave_breaking_cross': s_wbcr
     }
-
-    
-    #s_wbcr = sigma_los[3]
-
-    rat = (np.array([s_sp * (1 - qt), s_br * (1 - qt), s_wb * qt]) / (s_sp * (1 - qt) + s_br * (1 - qt) + s_wb * qt))
 
     # monostatic Doppler RIM (DopRIM)
     c_sp_bar, c_wb_bar, c_br_bar, c_sp, c_wb, c_br_vv, c_br_hh = DopRIM2023_DP_polar(
@@ -130,23 +127,25 @@ def backscatter_Doppler_mono_polar(S, k, phi, phi_w, obs_geo, U_mean, k_p, k_r, 
 
     # monostatic Doppler components (specular, Bragg, wave breaking)
     # note that c_sp is actually c_sp*sL_sp (eq. 5 + 8 in H12)
-    c_br_pol    = c_br_vv if pol.upper() == "V" else c_br_hh
-    d_sp        = rat[ 0 ] * (c_sp_bar + c_sp)
-    d_br        = rat[ 1 ] * (c_br_bar + c_br_pol)
-    d_wb        = rat[ 2 ] * (c_wb_bar + c_wb)
+    # The NRCS weighting of the co-pol total is done in backscatter_doppler
+    d_sp        = (c_sp_bar + c_sp)
+    d_br_vv     = (c_br_bar + c_br_vv)
+    d_br_hh     = (c_br_bar + c_br_hh)
+    d_wb        = (c_wb_bar + c_wb)
     d_wbcr      = (c_wb_bar + c_wb)
     # Cross-pol Bragg: Bragg phase speed plus the long-wave term of DopRIM with the
     # cross-pol tilt MTF. The long-wave term scales linearly with the tilt MTF, so it
     # is the VV term rescaled by Mt_brcr / Mt_br_vv (dsigmadth[1])
     d_brcr      = c_br_bar + c_br_vv * Mt_brcr / dsigmadth[1]
     d_mono      = {
-        'Bragg': d_br, 
-        'specular': d_sp, 
+        'Bragg_hh': d_br_hh,
+        'Bragg_vv': d_br_vv,
+        'specular': d_sp,
         'wave_breaking': d_wb,
         'wave_breaking_cross': d_wbcr,
         'Bragg_cross': d_brcr
     }
-    
+
     return s_mono, d_mono, qt
 ```
 

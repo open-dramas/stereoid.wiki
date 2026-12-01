@@ -6,7 +6,7 @@
 def save_config(par, filename=None)
 ```
 
-Defined in [`stereoid/oceans/io/write_tools.py`, line 930](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/io/write_tools.py#L930)
+Defined in [`stereoid/oceans/io/write_tools.py`, line 906](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/io/write_tools.py#L906)
 
 Save a forward-model configuration alongside its run outputs.
 

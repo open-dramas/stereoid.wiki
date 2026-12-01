@@ -6,7 +6,7 @@
 def interpolate(values, vtx, wts)
 ```
 
-Defined in [`stereoid/oceans/forward_models/wrappers.py`, line 573](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/forward_models/wrappers.py#L573)
+Defined in [`stereoid/oceans/forward_models/wrappers.py`, line 576](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/forward_models/wrappers.py#L576)
 
 Interpolate values with precomputed barycentric weights.
 

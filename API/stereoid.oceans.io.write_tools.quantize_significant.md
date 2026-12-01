@@ -6,7 +6,7 @@
 def quantize_significant(x, sig=3)
 ```
 
-Defined in [`stereoid/oceans/io/write_tools.py`, line 830](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/io/write_tools.py#L830)
+Defined in [`stereoid/oceans/io/write_tools.py`, line 806](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/io/write_tools.py#L806)
 
 Quantize array `x` to `sig` significant digits (relative precision).
 

@@ -113,7 +113,7 @@ def run_stereoid_fwd(fwd_config_path, overrides=None):
         sizer       = getattr(par,'sizer')
         rot_angle   = getattr(par,'rot_angle')
         
-        if getattr(par,'read_from_netcdf'):
+        if getattr(par,'read_from_netcdf',False):
             swan_nc_file = scene_tools.construct_swan_filepath(getattr(par,'spec_file'), getattr(par,'swan_dir'), sizeaz, sizer)
             print(f"Read SWAN spectra from netCDF file at {swan_nc_file}")
             ws = xr.open_dataset(swan_nc_file)
@@ -122,7 +122,7 @@ def run_stereoid_fwd(fwd_config_path, overrides=None):
             plt.imshow(ws.efth.isel(station=1,time=0).values)
         else:
             print(f"Read SWAN spectra from {getattr(par,'spec_file')}")
-            ws = scene_tools.read_swan_spectra(getattr(par,'spec_file'), sizeaz, sizer,getattr(par,'swan_as_nc'), rot_angle)
+            ws = scene_tools.read_swan_spectra(getattr(par,'spec_file'), sizeaz, sizer,getattr(par,'swan_as_nc',True), rot_angle)
             ind = np.isnan(ws['efth'][0, :, 0, 0].values)
             ws['efth'][0, ind, :, :] = ws['efth'][0, 0, :, :]
             # find the index of the first element that is not nan
@@ -179,7 +179,7 @@ def run_stereoid_fwd(fwd_config_path, overrides=None):
     wn = spec_tools.wave_number_grids_polar(lambda_min, lambda_max, n_k)
     
     # -- Bistatic backscatter, covariances and Doppler
-    if any(item in getattr(par,'l1_variables') for item in ("COV", "NRCS", "GDC")): 
+    if any(item in getattr(par,'l1_variables') for item in ("COV", "GDC")): 
         
         # Check if a result already exists
         run_dir  = getattr(par,'run_dir')

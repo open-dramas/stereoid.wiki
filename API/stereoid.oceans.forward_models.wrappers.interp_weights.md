@@ -6,7 +6,7 @@
 def interp_weights(xy, uv, d=2)
 ```
 
-Defined in [`stereoid/oceans/forward_models/wrappers.py`, line 543](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/forward_models/wrappers.py#L543)
+Defined in [`stereoid/oceans/forward_models/wrappers.py`, line 546](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/forward_models/wrappers.py#L546)
 
 Compute barycentric weights for repeated linear interpolation.
 

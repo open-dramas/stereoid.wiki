@@ -86,7 +86,7 @@ def write_report_inv(params_inv,params_fwd):
     int_path        = os.path.join(run_dir,'intermediate',int_file)
     
     # Level 1
-    nrcs_file       = f'NRCS_{pattern}.nc'
+    nrcs_file       = f'COV_{pattern}.nc'
     dop_file        = f'GDC_{pattern}.nc'
     imacs_file      = f'MACS_{pattern}.nc'
     cutoff_file     = f'cut_off_{pattern}.nc'

@@ -6,7 +6,7 @@
 def save_l1c(l1c, par)
 ```
 
-Defined in [`stereoid/oceans/io/write_tools.py`, line 485](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/io/write_tools.py#L485)
+Defined in [`stereoid/oceans/io/write_tools.py`, line 461](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/io/write_tools.py#L461)
 
 Write selected L1c SAR-spectrum products to the run directory.
 

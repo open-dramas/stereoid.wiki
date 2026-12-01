@@ -6,7 +6,7 @@
 def _format_cfg_value(value, name)
 ```
 
-Defined in [`stereoid/oceans/io/write_tools.py`, line 848](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/io/write_tools.py#L848)
+Defined in [`stereoid/oceans/io/write_tools.py`, line 824](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/io/write_tools.py#L824)
 
 Format a value as text that `drama.io.cfg.ConfigFile` can read back.
 

@@ -6,7 +6,7 @@
 def make_compressed_icsm(icsm)
 ```
 
-Defined in [`stereoid/oceans/io/write_tools.py`, line 801](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/io/write_tools.py#L801)
+Defined in [`stereoid/oceans/io/write_tools.py`, line 777](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/io/write_tools.py#L777)
 
 Reduce the storage size of an ICSM (SAR spectra) dataset.
 

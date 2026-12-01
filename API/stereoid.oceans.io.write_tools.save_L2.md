@@ -6,7 +6,7 @@
 def save_L2(data_out: dict, par)
 ```
 
-Defined in [`stereoid/oceans/io/write_tools.py`, line 674](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/io/write_tools.py#L674)
+Defined in [`stereoid/oceans/io/write_tools.py`, line 650](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/io/write_tools.py#L650)
 
 Write retrieved wind/current fields and optional residuals as L2 NetCDF.
 

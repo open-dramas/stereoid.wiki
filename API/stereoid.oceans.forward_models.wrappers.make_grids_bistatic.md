@@ -6,7 +6,7 @@
 def make_grids_bistatic(shape: np.ndarray, nrcs_list_key: Optional[list] = LIST_BI, dop_list_key: Optional[list] = LIST_BI_DOP)
 ```
 
-Defined in [`stereoid/oceans/forward_models/wrappers.py`, line 46](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/forward_models/wrappers.py#L46)
+Defined in [`stereoid/oceans/forward_models/wrappers.py`, line 50](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/forward_models/wrappers.py#L50)
 
 Allocate bistatic backscatter and Doppler component grids.
 
