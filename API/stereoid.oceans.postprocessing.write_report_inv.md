@@ -6,7 +6,7 @@
 def write_report_inv(params_inv, params_fwd)
 ```
 
-Defined in [`stereoid/oceans/postprocessing.py`, line 125](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/postprocessing.py#L125)
+Defined in [`stereoid/oceans/postprocessing.py`, line 188](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/postprocessing.py#L188)
 
 Create a PDF summary report for a completed inversion run.
 
@@ -31,7 +31,10 @@ Shortest route from the workflow entry point to this function.
 
 - [`stereoid.instrument.radar_model.ObsGeo.radians`](stereoid.instrument.radar_model.ObsGeo.radians) — Checks if the class is instantiated with `degrees` set, potentially converts `dd` to radians and returns angle `dd`. The method only converts if we are working in degrees (`self.degrees` is set), in which case it is assumed that `dd` is passed in degrees.
 - [`stereoid.oceans.inversion.retrieval_tools.estimate_tsc_gradients`](stereoid.oceans.inversion.retrieval_tools.estimate_tsc_gradients) — Estimate vorticity and divergence of the surface current.
+- [`stereoid.oceans.postprocessing._density_heatmap`](stereoid.oceans.postprocessing._density_heatmap) — Plot y against x as a log-count 2D histogram with a small inset colorbar (bottom-right).
+- [`stereoid.oceans.postprocessing._magnitude_direction_rmse`](stereoid.oceans.postprocessing._magnitude_direction_rmse) — RMSE of the vector magnitude (same units as input) and of the direction (degrees).
 - [`stereoid.oceans.postprocessing._mission_config_table`](stereoid.oceans.postprocessing._mission_config_table) — Build a report table from the mission settings selected by `params_fwd`.
+- [`stereoid.oceans.postprocessing._side_by_side_tables`](stereoid.oceans.postprocessing._side_by_side_tables) — Two compact Parameter/Value tables placed next to each other, centred.
 - [`stereoid.oceans.postprocessing.add_fig_to_pdf`](stereoid.oceans.postprocessing.add_fig_to_pdf) — Convert a Matplotlib figure to a ReportLab Image that fits inside max_width x max_height points, preserving the figure's aspect ratio.
 - [`stereoid.oceans.scene_preparation.scene_tools.read_scene`](stereoid.oceans.scene_preparation.scene_tools.read_scene) — Read, align, and derive fields for the configured input scene.
 - [`stereoid.oceans.visualization.geo_plot.geoplot`](stereoid.oceans.visualization.geo_plot.geoplot) — Plot one variable of a swath dataset on a map.
@@ -229,9 +232,11 @@ def write_report_inv(params_inv,params_fwd):
     elements.append(table)
     
     wnd_scat = plt.figure(figsize=(5,4))
-    f=plt.scatter(modelData["u10s"].values.flatten(),l2Data["u10s"].values.flatten(), marker='.')
-    f=plt.plot(np.linspace(0,20,200),np.linspace(0,20,200),'r--')
-    plt.grid()
+    wind_rmse = np.sqrt(np.nanmean(np.power(l2Data["u10s_err"],2)))
+    _density_heatmap(modelData["u10s"].values, l2Data["u10s"].values,
+                     bins=np.linspace(0, 18, 181), rmse=wind_rmse)  # 0.1 m/s bins
+    f=plt.plot(np.linspace(0,20,200),np.linspace(0,20,200),'k--', lw=0.8, alpha=0.6)
+    plt.grid(alpha=0.3)
     plt.xlabel('True wind speed (m/s)')
     plt.ylabel('Estimated wind speed (m/s)')
     plt.xlim([0,18])
@@ -241,7 +246,7 @@ def write_report_inv(params_inv,params_fwd):
     plt.yticks(wind_ticks)
     plt.gca().set_aspect('equal', adjustable='box')
     scatter_width = 2.8 * width
-    wnd_scat_i   = add_fig_to_pdf(wnd_scat, max_width=scatter_width, left=0.15)
+    wnd_scat_i   = add_fig_to_pdf(wnd_scat, max_width=scatter_width, left=0.15, dpi=300)
     data = [[wnd_scat_i]]
     table = Table(data, colWidths=scatter_width, hAlign='CENTER', spaceBefore=0, spaceAfter=0)
     table.setStyle(TableStyle([
@@ -259,23 +264,20 @@ def write_report_inv(params_inv,params_fwd):
     # Table
     wind_mean_sim = np.nanmean(modelData["u10s"].values)
     wind_mean_est = np.nanmean(l2Data["u10s"].values)
-    wind_rmse = np.sqrt(np.nanmean(np.power(l2Data["u10s_err"],2)))
+    wind_mag_rmse, wind_dir_rmse = _magnitude_direction_rmse(
+        modelData.wnd_u, modelData.wnd_v, l2Data.wnd_u, l2Data.wnd_v)
     print(f'Mean {wind_label} sim: {wind_mean_sim:.3f} m/s')
     print(f'Mean {wind_label} est: {wind_mean_est:.3f} m/s')
     print(f'{wind_label} RMSE:      {wind_rmse:.3f} m/s')
-               
-    data_table = [
-        ["Parameter", "Value"],
-        [f"Mean {wind_label} sim", f"{wind_mean_sim:.3f}"],
-        [f"Mean {wind_label} est", f"{wind_mean_est:.3f}"],
-        [f"{wind_label} RMSE", f"{wind_rmse:.3f}"],
-    ]
-    table = Table(data_table)
-    table.setStyle(TableStyle([
-        ("BACKGROUND", (0, 0), (-1, 0), colors.lightgrey),
-        ("GRID", (0, 0), (-1, -1), 0.5, colors.grey),
-        ("ALIGN", (0, 0), (-1, -1), "CENTER"),
-    ]))
+    print(f'{wind_label} magnitude RMSE: {wind_mag_rmse:.3f} m/s')
+    print(f'{wind_label} direction RMSE: {wind_dir_rmse:.2f} deg')
+
+    table = _side_by_side_tables(
+        [[f"Mean {wind_label} sim (m/s)", f"{wind_mean_sim:.3f}"],
+         [f"Mean {wind_label} est (m/s)", f"{wind_mean_est:.3f}"]],
+        [[f"{wind_label} RMSE (m/s)", f"{wind_rmse:.3f}"],
+         [f"{wind_label} magnitude RMSE (m/s)", f"{wind_mag_rmse:.3f}"],
+         [f"{wind_label} direction RMSE (deg)", f"{wind_dir_rmse:.2f}"]])
     elements.append(Spacer(1, 5))
     elements.append(table)
 
@@ -331,9 +333,11 @@ def write_report_inv(params_inv,params_fwd):
     elements.append(table)
     
     tsc_scat = plt.figure(figsize=(5,4))
-    f=plt.scatter(modelData["tsc_norm"].values.flatten(),l2Data["tsc_norm"].values.flatten(), marker='.')
-    f=plt.plot(np.linspace(0,1.5,150),np.linspace(0,1.5,150),'r--')
-    plt.grid()
+    tsc_rmse = np.sqrt(np.nanmean(np.power(l2Data["tsc_err"],2)))
+    _density_heatmap(modelData["tsc_norm"].values, l2Data["tsc_norm"].values,
+                     bins=np.linspace(0, 1.5, 151), rmse=tsc_rmse)  # 0.01 m/s bins
+    f=plt.plot(np.linspace(0,1.5,150),np.linspace(0,1.5,150),'k--', lw=0.8, alpha=0.6)
+    plt.grid(alpha=0.3)
     plt.xlabel('True TSC (m/s)')
     plt.ylabel('Estimated TSC (m/s)')
     plt.xlim([0,1.5])
@@ -344,7 +348,7 @@ def write_report_inv(params_inv,params_fwd):
     plt.gca().set_aspect('equal', adjustable='box')
    
     scatter_width = 2.8 * width
-    tsc_scat_i = add_fig_to_pdf(tsc_scat, max_width=scatter_width, max_height=3*width, left=0.15)
+    tsc_scat_i = add_fig_to_pdf(tsc_scat, max_width=scatter_width, max_height=3*width, left=0.15, dpi=300)
     data = [[tsc_scat_i]]
     table = Table(data, colWidths=scatter_width, hAlign='CENTER', spaceBefore=0, spaceAfter=0)
     table.setStyle(TableStyle([
@@ -361,23 +365,14 @@ def write_report_inv(params_inv,params_fwd):
     # Table
     tsc_mean_sim = np.nanmean(modelData["tsc_norm"].values)
     tsc_mean_est = np.nanmean(l2Data["tsc_norm"].values)
-    tsc_rmse = np.sqrt(np.nanmean(np.power(l2Data["tsc_err"],2)))
     print(f'Mean TSC sim:   {tsc_mean_sim:.3f} m/s')
     print(f'Mean TSC est:   {tsc_mean_est:.3f} m/s')
     print(f'TSC RMSE:       {tsc_rmse:.3f} m/s')
-               
-    data_table = [
-        ["Parameter", "Value"],
-        ["Mean TSC sim", f"{tsc_mean_sim:.3f}"],
-        ["Mean TSC est", f"{tsc_mean_est:.3f}"],
-        ["TSC RMSE", f"{tsc_rmse:.3f}"],
-    ]
-    table = Table(data_table)
-    table.setStyle(TableStyle([
-        ("BACKGROUND", (0, 0), (-1, 0), colors.lightgrey),
-        ("GRID", (0, 0), (-1, -1), 0.5, colors.grey),
-        ("ALIGN", (0, 0), (-1, -1), "CENTER"),
-    ]))
+
+    table = _side_by_side_tables(
+        [["Mean TSC sim (m/s)", f"{tsc_mean_sim:.3f}"],
+         ["Mean TSC est (m/s)", f"{tsc_mean_est:.3f}"]],
+        [["TSC RMSE (m/s)", f"{tsc_rmse:.3f}"]])
     elements.append(Spacer(1, 5))
     elements.append(table)
     
@@ -687,9 +682,9 @@ def write_report_inv(params_inv,params_fwd):
     imacsData = xr.open_dataset(imacs_path)
     if 'macs' in imacsData.data_vars:
         imacsData = imacsData.assign({'imacs': (('az','grg','sat','pol'), imacsData.imacs.values['i'])})
-    imacsHAM = gplt.geoplot(imacsData, "imacs", cmap='RdBu', sat='HA', pol='M', ascending=ascending, vmin=-4e-6, vmax=4e-6, figsize=figsize, db=False, txt=["IMACS", "HA (M)"], cblabelcolor='black')
-    imacsS1M = gplt.geoplot(imacsData, "imacs", cmap='RdBu', sat='S1', pol='M', ascending=ascending, vmin=-4e-6, vmax=4e-6, figsize=figsize, db=False, txt=["IMACS", "S1 (V)"], cblabelcolor='black')
-    imacsHBM = gplt.geoplot(imacsData, "imacs", cmap='RdBu', sat='HB', pol='M', ascending=ascending, vmin=-4e-6, vmax=4e-6, figsize=figsize, db=False, txt=["IMACS", "HB (M)"], cblabelcolor='black')
+    imacsHAM = gplt.geoplot(imacsData, "imacs", cmap='RdBu', sat='HA', pol='M', ascending=ascending, vmin=-3e-6, vmax=3e-6, figsize=figsize, db=False, txt=["IMACS", "HA (M)"], cblabelcolor='black')
+    imacsS1M = gplt.geoplot(imacsData, "imacs", cmap='RdBu', sat='S1', pol='M', ascending=ascending, vmin=-3e-6, vmax=3e-6, figsize=figsize, db=False, txt=["IMACS", "S1 (V)"], cblabelcolor='black')
+    imacsHBM = gplt.geoplot(imacsData, "imacs", cmap='RdBu', sat='HB', pol='M', ascending=ascending, vmin=-3e-6, vmax=3e-6, figsize=figsize, db=False, txt=["IMACS", "HB (M)"], cblabelcolor='black')
 
     imacsHAM_i = add_fig_to_pdf(imacsHAM, max_width=width)
     imacsS1M_i = add_fig_to_pdf(imacsS1M, max_width=width)

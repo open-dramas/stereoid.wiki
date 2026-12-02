@@ -6,7 +6,7 @@
 def read_scenario_med(ncfile: str, smp_out=1000.0, rot_angle=0.0) -> Tuple[dict, float]
 ```
 
-Defined in [`stereoid/oceans/scene_preparation/read_scenarios.py`, line 206](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/scene_preparation/read_scenarios.py#L206)
+Defined in [`stereoid/oceans/scene_preparation/read_scenarios.py`, line 208](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/scene_preparation/read_scenarios.py#L208)
 
 Read the inputs from Mediteranean CROCO model and return a dictionary variables in the form that the workbench expects.
 

@@ -6,7 +6,7 @@
 def project_deep_currents(tsc_u: np.ndarray, tsc_v: np.ndarray)
 ```
 
-Defined in [`stereoid/oceans/scene_preparation/scene_tools.py`, line 647](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/scene_preparation/scene_tools.py#L647)
+Defined in [`stereoid/oceans/scene_preparation/scene_tools.py`, line 757](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/scene_preparation/scene_tools.py#L757)
 
 Estimate interior currents by smoothing the surface-current fields.
 

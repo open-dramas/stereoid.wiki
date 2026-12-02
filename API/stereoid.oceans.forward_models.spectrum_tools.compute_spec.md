@@ -116,7 +116,12 @@ def compute_spec(
             ws = ws.assign_coords({"dir": (270 - ws.dir) % 360})
             ws = ws.sortby("dir")
             ws_dir = ws.dir
-            if 'lat' in ws.dims:
+            if 'ws_station' in model:
+                # Sparse scene: the cell's own station, rotated into the cell's radar frame
+                # (no wrap to [0, 360): the conversions use the first direction step)
+                E = ws.efth.sel(station=model['ws_station'][i, j]).values
+                ws_dir = ws_dir + np.degrees(model['rot_angle'][i, j])
+            elif 'lat' in ws.dims:
                 E = ws.efth.sel(lat=model['lat'][i,j], lon=model['lon'][i,j], method='nearest').values
             elif 'lat' in ws.coords:
                 interp = SpectralInterpolator(ws, k=3)
@@ -220,9 +225,6 @@ def compute_spec(
         # k_l is the locus of the spectral merge
         if k_l is None: 
             k_l = 10*k_p
-            if spec_type == 'WW3':
-                margin = 0.9
-                k_l = _cap_merge_wavenumber(k_l, ws, margin=margin)
         
         B = swave_spectra.merge_spectra_polar(B_lw, B_sw, wn["k"], wn["phi"], k_l)
 

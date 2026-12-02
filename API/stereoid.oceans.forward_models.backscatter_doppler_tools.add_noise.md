@@ -6,7 +6,7 @@
 def add_noise(l1b_in, par, dic_geom: dict)
 ```
 
-Defined in [`stereoid/oceans/forward_models/backscatter_doppler_tools.py`, line 736](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/forward_models/backscatter_doppler_tools.py#L736)
+Defined in [`stereoid/oceans/forward_models/backscatter_doppler_tools.py`, line 727](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/forward_models/backscatter_doppler_tools.py#L727)
 
 Add the configured instrument and acquisition errors to L1b data.
 

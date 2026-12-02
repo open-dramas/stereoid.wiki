@@ -6,7 +6,7 @@
 def run_inversion(inv_config_path, overrides=None)
 ```
 
-Defined in [`stereoid/oceans/run_scenario.py`, line 466](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/run_scenario.py#L466)
+Defined in [`stereoid/oceans/run_scenario.py`, line 416](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/run_scenario.py#L416)
 
 Run the L2 wind and current retrieval.
 

@@ -6,7 +6,7 @@
 def haversine(lon1: npt.ArrayLike, lat1: npt.ArrayLike, lon2: npt.ArrayLike, lat2: npt.ArrayLike) -> npt.ArrayLike
 ```
 
-Defined in [`stereoid/oceans/scene_preparation/read_scenarios.py`, line 24](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/scene_preparation/read_scenarios.py#L24)
+Defined in [`stereoid/oceans/scene_preparation/read_scenarios.py`, line 26](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/scene_preparation/read_scenarios.py#L26)
 
 Calculate the great circle distance between two points on the earth (specified in decimal degrees)
 

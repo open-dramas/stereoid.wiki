@@ -1,8 +1,8 @@
 Every function, class and method reachable from the forward-model and inversion entry points has its own page, generated from its docstring.
 
-- **Forward model:** 133 entries, starting at [`run_harmony_fwd`](stereoid.cli.run_harmony_fwd), [`run_stereoid_fwd`](stereoid.oceans.run_scenario.run_stereoid_fwd)
+- **Forward model:** 137 entries, starting at [`run_harmony_fwd`](stereoid.cli.run_harmony_fwd), [`run_stereoid_fwd`](stereoid.oceans.run_scenario.run_stereoid_fwd)
 
-- **Inversion:** 54 entries, starting at [`run_harmony_inv`](stereoid.cli.run_harmony_inv), [`run_inversion`](stereoid.oceans.run_scenario.run_inversion)
+- **Inversion:** 60 entries, starting at [`run_harmony_inv`](stereoid.cli.run_harmony_inv), [`run_inversion`](stereoid.oceans.run_scenario.run_inversion)
 
 ## [stereoid.cli](stereoid.cli)
 
@@ -174,6 +174,9 @@ Every function, class and method reachable from the forward-model and inversion 
 | --- | --- | --- |
 | [`_selected_mission_sections`](stereoid.oceans.postprocessing._selected_mission_sections) | List the mission-config sections actually used by a forward-model run. | Forward model · Inversion |
 | [`_mission_config_table`](stereoid.oceans.postprocessing._mission_config_table) | Build a report table from the mission settings selected by `params_fwd`. | Forward model · Inversion |
+| [`_magnitude_direction_rmse`](stereoid.oceans.postprocessing._magnitude_direction_rmse) | RMSE of the vector magnitude (same units as input) and of the direction (degrees). | Inversion |
+| [`_side_by_side_tables`](stereoid.oceans.postprocessing._side_by_side_tables) | Two compact Parameter/Value tables placed next to each other, centred. | Inversion |
+| [`_density_heatmap`](stereoid.oceans.postprocessing._density_heatmap) | Plot y against x as a log-count 2D histogram with a small inset colorbar (bottom-right). | Inversion |
 | [`write_report_inv`](stereoid.oceans.postprocessing.write_report_inv) | Create a PDF summary report for a completed inversion run. | Inversion |
 | [`write_report_fwd`](stereoid.oceans.postprocessing.write_report_fwd) | Create a PDF summary report for a completed forward-model run. | Forward model |
 | [`add_fig_to_pdf`](stereoid.oceans.postprocessing.add_fig_to_pdf) | Convert a Matplotlib figure to a ReportLab Image that fits inside max_width x max_height points, preserving the figure's aspect ratio. | Forward model · Inversion |
@@ -187,12 +190,6 @@ Every function, class and method reachable from the forward-model and inversion 
 | [`read_fwd_config`](stereoid.oceans.run_scenario.read_fwd_config) | Load and complete a forward-model configuration. | Forward model |
 | [`read_inv_config`](stereoid.oceans.run_scenario.read_inv_config) | Load inversion settings and derive their run and mission parameters. | Inversion |
 
-## [stereoid.oceans.scene_preparation.read_scenario_California](stereoid.oceans.scene_preparation.read_scenario_California)
-
-| Name | Summary | Workflows |
-| --- | --- | --- |
-| [`read_scenario_California`](stereoid.oceans.scene_preparation.read_scenario_California.read_scenario_California) | Read wind, surface-current, and ancillary fields from a California MAT file. | Forward model · Inversion |
-
 ## [stereoid.oceans.scene_preparation.read_scenarios](stereoid.oceans.scene_preparation.read_scenarios)
 
 | Name | Summary | Workflows |
@@ -204,7 +201,16 @@ Every function, class and method reachable from the forward-model and inversion 
 | [`read_scenario_med`](stereoid.oceans.scene_preparation.read_scenarios.read_scenario_med) | Read the inputs from Mediteranean CROCO model and return a dictionary variables in the form that the workbench expects. | Forward model · Inversion |
 | [`read_scenario_xarray`](stereoid.oceans.scene_preparation.read_scenarios.read_scenario_xarray) | Read the inputs from generic model and return a dictionary variables in the form that the workbench expects. | Forward model · Inversion |
 | [`read_scenario_ifremer`](stereoid.oceans.scene_preparation.read_scenarios.read_scenario_ifremer) | Read the inputs from the Ifremer scene on the west coast of France, clean them and return a dictionary variables in the form that the workbench expects. | Forward model · Inversion |
+| [`read_scenario_California`](stereoid.oceans.scene_preparation.read_scenarios.read_scenario_California) | Read wind, surface-current, and ancillary fields from a California MAT file. | Forward model · Inversion |
 | [`read_scenario_DALES_KNMI`](stereoid.oceans.scene_preparation.read_scenarios.read_scenario_DALES_KNMI) | Read a KNMI DALES large-eddy-simulation wind scene. | Forward model · Inversion |
+
+## [stereoid.oceans.scene_preparation.read_scenarios_wvmode](stereoid.oceans.scene_preparation.read_scenarios_wvmode)
+
+| Name | Summary | Workflows |
+| --- | --- | --- |
+| [`_wv_time_range`](stereoid.oceans.scene_preparation.read_scenarios_wvmode._wv_time_range) | Optional `wv_time_range = ['YYYY-MM-DDThh:mm', 'YYYY-MM-DDThh:mm']` (end exclusive). | Forward model · Inversion |
+| [`wv_mode_grid`](stereoid.oceans.scene_preparation.read_scenarios_wvmode.wv_mode_grid) | Station labels of the sparse WV scene, shape (n_rows, 2). | Forward model · Inversion |
+| [`read_scenario_wv_mode_ifremer`](stereoid.oceans.scene_preparation.read_scenarios_wvmode.read_scenario_wv_mode_ifremer) | Sparse scene with one cell per Sentinel-1 wave mode imagette. | Forward model · Inversion |
 
 ## [stereoid.oceans.scene_preparation.scene_to_swath](stereoid.oceans.scene_preparation.scene_to_swath)
 
@@ -219,6 +225,7 @@ Every function, class and method reachable from the forward-model and inversion 
 | [`read_scene`](stereoid.oceans.scene_preparation.scene_tools.read_scene) | Read, align, and derive fields for the configured input scene. | Forward model · Inversion |
 | [`cut_scene`](stereoid.oceans.scene_preparation.scene_tools.cut_scene) | Crop model fields to the configured azimuth and range extent. | Forward model · Inversion |
 | [`construct_swan_filepath`](stereoid.oceans.scene_preparation.scene_tools.construct_swan_filepath) | Constructs the path to the SWAN netCDF file. | Forward model |
+| [`prepare_wave_spectrum`](stereoid.oceans.scene_preparation.scene_tools.prepare_wave_spectrum) | Read the long-wave spectra and prepare them for the forward model. | Forward model |
 | [`read_swan_spectra`](stereoid.oceans.scene_preparation.scene_tools.read_swan_spectra) | Read a SWAN spectrum and select the model area used by the scene. | Forward model |
 | [`project_deep_currents`](stereoid.oceans.scene_preparation.scene_tools.project_deep_currents) | Estimate interior currents by smoothing the surface-current fields. | Forward model · Inversion |
 

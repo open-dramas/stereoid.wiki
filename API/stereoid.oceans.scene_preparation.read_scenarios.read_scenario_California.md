@@ -1,4 +1,4 @@
-[API](API) / [stereoid.oceans.scene_preparation.read_scenario_California](stereoid.oceans.scene_preparation.read_scenario_California)
+[API](API) / [stereoid.oceans.scene_preparation.read_scenarios](stereoid.oceans.scene_preparation.read_scenarios)
 
 *function* · **Workflows:** Forward model · Inversion
 
@@ -6,7 +6,7 @@
 def read_scenario_California(matfile: str, smp_out=1000.0, rot_angle=0)
 ```
 
-Defined in [`stereoid/oceans/scene_preparation/read_scenario_California.py`, line 15](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/scene_preparation/read_scenario_California.py#L15)
+Defined in [`stereoid/oceans/scene_preparation/read_scenarios.py`, line 553](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/scene_preparation/read_scenarios.py#L553)
 
 Read wind, surface-current, and ancillary fields from a California MAT file.
 
@@ -26,8 +26,8 @@ The reader converts wind stress to wind speed, resamples the source fields, and 
 
 Shortest route from the workflow entry point to this function.
 
-- **Forward model:** [`run_stereoid_fwd`](stereoid.oceans.run_scenario.run_stereoid_fwd) → [`read_scene`](stereoid.oceans.scene_preparation.scene_tools.read_scene) → [`read_scenario_California`](stereoid.oceans.scene_preparation.read_scenario_California.read_scenario_California)
-- **Inversion:** [`run_inversion`](stereoid.oceans.run_scenario.run_inversion) → [`read_scene`](stereoid.oceans.scene_preparation.scene_tools.read_scene) → [`read_scenario_California`](stereoid.oceans.scene_preparation.read_scenario_California.read_scenario_California)
+- **Forward model:** [`run_stereoid_fwd`](stereoid.oceans.run_scenario.run_stereoid_fwd) → [`read_scene`](stereoid.oceans.scene_preparation.scene_tools.read_scene) → [`read_scenario_California`](stereoid.oceans.scene_preparation.read_scenarios.read_scenario_California)
+- **Inversion:** [`run_inversion`](stereoid.oceans.run_scenario.run_inversion) → [`read_scene`](stereoid.oceans.scene_preparation.scene_tools.read_scene) → [`read_scenario_California`](stereoid.oceans.scene_preparation.read_scenarios.read_scenario_California)
 
 ## Calls
 

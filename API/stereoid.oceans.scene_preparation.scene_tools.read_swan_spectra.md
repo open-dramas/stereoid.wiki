@@ -6,7 +6,7 @@
 def read_swan_spectra(swan_path: str, sizeaz: list, sizer: list, netcdf: bool = True, rot_angle: float = 0)
 ```
 
-Defined in [`stereoid/oceans/scene_preparation/scene_tools.py`, line 550](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/scene_preparation/scene_tools.py#L550)
+Defined in [`stereoid/oceans/scene_preparation/scene_tools.py`, line 660](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/scene_preparation/scene_tools.py#L660)
 
 Read a SWAN spectrum and select the model area used by the scene.
 
@@ -28,11 +28,11 @@ The function loads the SWAN data, crops it to the requested scene, and maps rota
 
 Shortest route from the workflow entry point to this function.
 
-- **Forward model:** [`run_stereoid_fwd`](stereoid.oceans.run_scenario.run_stereoid_fwd) → [`read_swan_spectra`](stereoid.oceans.scene_preparation.scene_tools.read_swan_spectra)
+- **Forward model:** [`run_stereoid_fwd`](stereoid.oceans.run_scenario.run_stereoid_fwd) → [`prepare_wave_spectrum`](stereoid.oceans.scene_preparation.scene_tools.prepare_wave_spectrum) → [`read_swan_spectra`](stereoid.oceans.scene_preparation.scene_tools.read_swan_spectra)
 
 ## Called by
 
-- [`stereoid.oceans.run_scenario.run_stereoid_fwd`](stereoid.oceans.run_scenario.run_stereoid_fwd) — Run the configured forward model and write the requested L1 products.
+- [`stereoid.oceans.scene_preparation.scene_tools.prepare_wave_spectrum`](stereoid.oceans.scene_preparation.scene_tools.prepare_wave_spectrum) — Read the long-wave spectra and prepare them for the forward model.
 
 <details><summary>Show source</summary>
 

@@ -6,7 +6,7 @@
 def read_scenario_swath(scene_file: str, par) -> Tuple[dict, float]
 ```
 
-Defined in [`stereoid/oceans/scene_preparation/read_scenarios.py`, line 126](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/scene_preparation/read_scenarios.py#L126)
+Defined in [`stereoid/oceans/scene_preparation/read_scenarios.py`, line 128](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/scene_preparation/read_scenarios.py#L128)
 
 Reads the inputs from a given input scene and swath parameters and returns a dictionary variables in the form that the workbench expects. Follows the conventions in 'read_scenario_med'
 

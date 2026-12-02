@@ -6,7 +6,7 @@
 class SpectralInterpolator(ws, k=4)
 ```
 
-Defined in [`stereoid/oceans/forward_models/spectrum_tools.py`, line 1223](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/forward_models/spectrum_tools.py#L1223)
+Defined in [`stereoid/oceans/forward_models/spectrum_tools.py`, line 1232](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/forward_models/spectrum_tools.py#L1232)
 
 #### Parameters
 

@@ -6,7 +6,7 @@
 def calculate_resampled_locations(data_shape: Tuple, smp_in_x: float, smp_in_y: float, smp_out: float) -> Tuple[npt.NDArray, npt.NDArray]
 ```
 
-Defined in [`stereoid/oceans/scene_preparation/read_scenarios.py`, line 61](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/scene_preparation/read_scenarios.py#L61)
+Defined in [`stereoid/oceans/scene_preparation/read_scenarios.py`, line 63](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/scene_preparation/read_scenarios.py#L63)
 
 Calculate resampled locations for a given input shape and desired sampling period.
 

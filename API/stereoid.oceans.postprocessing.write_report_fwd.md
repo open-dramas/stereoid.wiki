@@ -6,7 +6,7 @@
 def write_report_fwd(params_fwd)
 ```
 
-Defined in [`stereoid/oceans/postprocessing.py`, line 1092](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/postprocessing.py#L1092)
+Defined in [`stereoid/oceans/postprocessing.py`, line 1147](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/postprocessing.py#L1147)
 
 Create a PDF summary report for a completed forward-model run.
 
@@ -387,9 +387,9 @@ def write_report_fwd(params_fwd):
         imacsData = xr.open_dataset(imacs_path)
         if 'macs' in imacsData.data_vars:
             imacsData = imacsData.assign({'imacs': (('az','grg','sat','pol'), imacsData.imacs.values['i'])})
-        imacsHAM = gplt.geoplot(imacsData, "imacs", cmap='RdBu', sat='HA', pol='M', ascending=ascending, vmin=-5e-6, vmax=5e-6, figsize=figsize, db=False, txt=["IMACS", "HA (M)"], cblabelcolor='black')
-        imacsS1M = gplt.geoplot(imacsData, "imacs", cmap='RdBu', sat='S1', pol='M', ascending=ascending, vmin=-5e-6, vmax=5e-6, figsize=figsize, db=False, txt=["IMACS", "S1 (V)"], cblabelcolor='black')
-        imacsHBM = gplt.geoplot(imacsData, "imacs", cmap='RdBu', sat='HB', pol='M', ascending=ascending, vmin=-5e-6, vmax=5e-6, figsize=figsize, db=False, txt=["IMACS", "HB (M)"], cblabelcolor='black')
+        imacsHAM = gplt.geoplot(imacsData, "imacs", cmap='RdBu', sat='HA', pol='M', ascending=ascending, vmin=-3e-6, vmax=3e-6, figsize=figsize, db=False, txt=["IMACS", "HA (M)"], cblabelcolor='black')
+        imacsS1M = gplt.geoplot(imacsData, "imacs", cmap='RdBu', sat='S1', pol='M', ascending=ascending, vmin=-3e-6, vmax=3e-6, figsize=figsize, db=False, txt=["IMACS", "S1 (V)"], cblabelcolor='black')
+        imacsHBM = gplt.geoplot(imacsData, "imacs", cmap='RdBu', sat='HB', pol='M', ascending=ascending, vmin=-3e-6, vmax=3e-6, figsize=figsize, db=False, txt=["IMACS", "HB (M)"], cblabelcolor='black')
 
         imacsHAM_i = add_fig_to_pdf(imacsHAM, max_width=width)
         imacsS1M_i = add_fig_to_pdf(imacsS1M, max_width=width)
@@ -410,7 +410,6 @@ def write_report_fwd(params_fwd):
 
     #Cut-off
     if 'cutoff' in getattr(params_fwd,'l1_variables') and getattr(params_fwd,'mode') == 'IWS':
-        elements.append(PageBreak())
         elements.append(Paragraph("Azimuth cut-off", styles['Heading2']))
     
         cutoff_path = os.path.join(run_dir,'L1c',cutoff_file)

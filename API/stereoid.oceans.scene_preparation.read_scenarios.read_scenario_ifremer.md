@@ -6,7 +6,7 @@
 def read_scenario_ifremer(ncfiles: Tuple[Path, Path, Path], smp_out=None, rot_angle=0) -> tuple[Dict[str, npt.NDArray], float]
 ```
 
-Defined in [`stereoid/oceans/scene_preparation/read_scenarios.py`, line 408](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/scene_preparation/read_scenarios.py#L408)
+Defined in [`stereoid/oceans/scene_preparation/read_scenarios.py`, line 410](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/scene_preparation/read_scenarios.py#L410)
 
 Read the inputs from the Ifremer scene on the west coast of France, clean them and return a dictionary variables in the form that the workbench expects.
 

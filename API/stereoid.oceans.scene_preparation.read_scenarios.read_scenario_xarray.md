@@ -6,7 +6,7 @@
 def read_scenario_xarray(ncfile, smp_out, rot_angle) -> Tuple[dict, float]
 ```
 
-Defined in [`stereoid/oceans/scene_preparation/read_scenarios.py`, line 356](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/scene_preparation/read_scenarios.py#L356)
+Defined in [`stereoid/oceans/scene_preparation/read_scenarios.py`, line 358](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/scene_preparation/read_scenarios.py#L358)
 
 Read the inputs from generic model and return a dictionary variables in the form that the workbench expects.
 

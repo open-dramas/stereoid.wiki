@@ -6,7 +6,7 @@
 def run_stereoid_fwd(fwd_config_path, overrides=None)
 ```
 
-Defined in [`stereoid/oceans/run_scenario.py`, line 25](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/run_scenario.py#L25)
+Defined in [`stereoid/oceans/run_scenario.py`, line 24](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/run_scenario.py#L24)
 
 Run the configured forward model and write the requested L1 products.
 
@@ -34,9 +34,8 @@ The routine prepares geometry, scene and wave spectra, computes requested backsc
 - [`stereoid.oceans.io.write_tools.save_l1c`](stereoid.oceans.io.write_tools.save_l1c) — Write selected L1c SAR-spectrum products to the run directory.
 - [`stereoid.oceans.postprocessing.write_report_fwd`](stereoid.oceans.postprocessing.write_report_fwd) — Create a PDF summary report for a completed forward-model run.
 - [`stereoid.oceans.run_scenario.read_fwd_config`](stereoid.oceans.run_scenario.read_fwd_config) — Load and complete a forward-model configuration.
-- [`stereoid.oceans.scene_preparation.scene_tools.construct_swan_filepath`](stereoid.oceans.scene_preparation.scene_tools.construct_swan_filepath) — Constructs the path to the SWAN netCDF file.
+- [`stereoid.oceans.scene_preparation.scene_tools.prepare_wave_spectrum`](stereoid.oceans.scene_preparation.scene_tools.prepare_wave_spectrum) — Read the long-wave spectra and prepare them for the forward model.
 - [`stereoid.oceans.scene_preparation.scene_tools.read_scene`](stereoid.oceans.scene_preparation.scene_tools.read_scene) — Read, align, and derive fields for the configured input scene.
-- [`stereoid.oceans.scene_preparation.scene_tools.read_swan_spectra`](stereoid.oceans.scene_preparation.scene_tools.read_swan_spectra) — Read a SWAN spectrum and select the model area used by the scene.
 - [`stereoid.oceans.tools.observation_tools.build_geometry`](stereoid.oceans.tools.observation_tools.build_geometry) — Build observation geometries for the two companions and Sentinel-1.
 - [`stereoid.oceans.tools.observation_tools.build_performance_file`](stereoid.oceans.tools.observation_tools.build_performance_file) — Load radar-performance file references for the forward-model sensors.
 
@@ -103,68 +102,14 @@ def run_stereoid_fwd(fwd_config_path, overrides=None):
     # -- Radar performance model
     fstr_dual, fstr_ati, fstr_s1 = obs_tools.build_performance_file(par)   
     
-    # -- Read model data and wave spectra
-    print("Read in model data.")
+    # -- Read model data
+    print("Read model data.")
     model, _ = scene_tools.read_scene(par)
     model_shape = model["wnd_norm"].shape
     
-    if getattr(par,'spec_model') == 'SWAN':
-        sizeaz      = getattr(par,'sizeaz')
-        sizer       = getattr(par,'sizer')
-        rot_angle   = getattr(par,'rot_angle')
-        
-        if getattr(par,'read_from_netcdf',False):
-            swan_nc_file = scene_tools.construct_swan_filepath(getattr(par,'spec_file'), getattr(par,'swan_dir'), sizeaz, sizer)
-            print(f"Read SWAN spectra from netCDF file at {swan_nc_file}")
-            ws = xr.open_dataset(swan_nc_file)
-            
-            import matplotlib.pyplot as plt
-            plt.imshow(ws.efth.isel(station=1,time=0).values)
-        else:
-            print(f"Read SWAN spectra from {getattr(par,'spec_file')}")
-            ws = scene_tools.read_swan_spectra(getattr(par,'spec_file'), sizeaz, sizer,getattr(par,'swan_as_nc',True), rot_angle)
-            ind = np.isnan(ws['efth'][0, :, 0, 0].values)
-            ws['efth'][0, ind, :, :] = ws['efth'][0, 0, :, :]
-            # find the index of the first element that is not nan
-            not_nan_index = (~ind).nonzero()[0][0]
-            # nonzero returns a tuple of an array so index twice
-            ws['efth'][0, ind, :, :] = ws['efth'][0, not_nan_index, :, :]
-
-    elif getattr(par,'spec_model') == 'WW3': 
-        print(f"Reading WWIII long-wave spectra from {getattr(par,'spec_file')}")
-        ws = xr.open_dataset(getattr(par,'spec_file'))
-    
-        # Select time
-        if 'time' in ws.coords and ws.time.size > 1:
-            time = datetime.strptime(getattr(par,'time'),'%Y-%m-%dT%H:%M')
-            ws = ws.sel(time=time).squeeze()
-    
-        # Change order of dimensions to match those of SWAN.
-        if 'lat' in ws.dims and 'lon' in ws.dims:
-            ws = ws.transpose("lat", "lon", "freq", "dir")
-        elif 'lat' in ws.coords and 'lon' in ws.coords:
-            ws = ws.transpose("station", "freq", "dir")
-
-        # Convert the spectrum from m^2 Hz^-1 rad^-1 to m^2 Hz^-1 degree^-1
-        ws["efth"] = ws.efth * np.pi / 180
-
-        # Convert from the oceanographic convention to the nautical to
-        # match our saved SWAN data.
-        ws = ws.assign_coords({"dir": (ws.dir + 180) % 360})
-        ws = ws.sortby("dir")
-        
-        # Apply rotation angle to wave spectrum
-        if getattr(par,'model_reader') == 'swath':
-            # Rotation is approximately constant in azimuth, only varies a little in range
-            rot_angle = np.nanmean(model['rot_angle'] * 180/np.pi)
-        else:
-            rot_angle = getattr(par,'rot_angle')
-
-        ws = ws.assign_coords({"dir": (ws.dir - rot_angle) % 360})
-        ws = ws.sortby("dir")
-        
-    else:
-        ws = None   
+    # -- Read wave spectra
+    print("Read wave spectra.")
+    ws = scene_tools.prepare_wave_spectrum(par, model)
 
     # adjust observation geometry to match the width of model's swath
     shp1 = model_shape[1]
@@ -250,7 +195,12 @@ def run_stereoid_fwd(fwd_config_path, overrides=None):
             progress_bar=True,
             fetch=0.0
         )
-        
+
+        # Sparse scene: one cell per station (spec_samp = [1, 1])
+        if 'ws_station' in model:
+            l1c_out = l1c_out.assign_coords(station=(('az', 'grg'), model['ws_station']))
+            l1c_out['station'].attrs = {'long_name': 'station index in spec_file, -1 if empty'}
+
         # Save L1c data
         write_tools.save_l1c(l1c_out,par)
 

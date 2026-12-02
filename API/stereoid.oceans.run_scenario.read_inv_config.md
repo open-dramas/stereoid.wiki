@@ -6,7 +6,7 @@
 def read_inv_config(inv_config, overrides=None)
 ```
 
-Defined in [`stereoid/oceans/run_scenario.py`, line 659](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/run_scenario.py#L659)
+Defined in [`stereoid/oceans/run_scenario.py`, line 615](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/run_scenario.py#L615)
 
 Load inversion settings and derive their run and mission parameters.
 

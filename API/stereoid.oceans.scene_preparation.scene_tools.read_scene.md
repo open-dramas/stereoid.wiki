@@ -29,12 +29,13 @@ Shortest route from the workflow entry point to this function.
 
 ## Calls
 
-- [`stereoid.oceans.scene_preparation.read_scenario_California.read_scenario_California`](stereoid.oceans.scene_preparation.read_scenario_California.read_scenario_California) — Read wind, surface-current, and ancillary fields from a California MAT file.
+- [`stereoid.oceans.scene_preparation.read_scenarios.read_scenario_California`](stereoid.oceans.scene_preparation.read_scenarios.read_scenario_California) — Read wind, surface-current, and ancillary fields from a California MAT file.
 - [`stereoid.oceans.scene_preparation.read_scenarios.read_scenario_DALES_KNMI`](stereoid.oceans.scene_preparation.read_scenarios.read_scenario_DALES_KNMI) — Read a KNMI DALES large-eddy-simulation wind scene.
 - [`stereoid.oceans.scene_preparation.read_scenarios.read_scenario_ifremer`](stereoid.oceans.scene_preparation.read_scenarios.read_scenario_ifremer) — Read the inputs from the Ifremer scene on the west coast of France, clean them and return a dictionary variables in the form that the workbench expects.
 - [`stereoid.oceans.scene_preparation.read_scenarios.read_scenario_med`](stereoid.oceans.scene_preparation.read_scenarios.read_scenario_med) — Read the inputs from Mediteranean CROCO model and return a dictionary variables in the form that the workbench expects.
 - [`stereoid.oceans.scene_preparation.read_scenarios.read_scenario_swath`](stereoid.oceans.scene_preparation.read_scenarios.read_scenario_swath) — Reads the inputs from a given input scene and swath parameters and returns a dictionary variables in the form that the workbench expects. Follows the conventions in 'read_scenario_med'
 - [`stereoid.oceans.scene_preparation.read_scenarios.read_scenario_xarray`](stereoid.oceans.scene_preparation.read_scenarios.read_scenario_xarray) — Read the inputs from generic model and return a dictionary variables in the form that the workbench expects.
+- [`stereoid.oceans.scene_preparation.read_scenarios_wvmode.read_scenario_wv_mode_ifremer`](stereoid.oceans.scene_preparation.read_scenarios_wvmode.read_scenario_wv_mode_ifremer) — Sparse scene with one cell per Sentinel-1 wave mode imagette.
 - [`stereoid.oceans.scene_preparation.scene_tools.cut_scene`](stereoid.oceans.scene_preparation.scene_tools.cut_scene) — Crop model fields to the configured azimuth and range extent.
 - [`stereoid.oceans.scene_preparation.scene_tools.project_deep_currents`](stereoid.oceans.scene_preparation.scene_tools.project_deep_currents) — Estimate interior currents by smoothing the surface-current fields.
 
@@ -76,19 +77,26 @@ def read_scene(par):
     l1_resolution   = getattr(par,'l1_resolution')
 
     model_readers = {
-        "California" : read_scenario_California.read_scenario_California,
+        "California" : read_scenarios.read_scenario_California,
         "DALES": read_scenarios.read_scenario_DALES_KNMI,
         "Ifremer": read_scenarios.read_scenario_ifremer,
         "xarray": read_scenarios.read_scenario_xarray,
         "Med": read_scenarios.read_scenario_med,
-        "swath": read_scenarios.read_scenario_swath
+        "swath": read_scenarios.read_scenario_swath,
+        "wv_mode_ifremer": read_scenarios_wvmode.read_scenario_wv_mode_ifremer,
     }
     
     read_function = model_readers[getattr(par,'model_reader')]
+    # Sparse scenes hold unrelated points (one S1 WV imagette per cell), so nothing may
+    # be derived from neighbouring cells
+    sparse = getattr(par,'model_reader') == 'wv_mode_ifremer'
 
     if getattr(par,'model_reader') == 'swath':
         model, dx = read_function(scene_file, par)
-    
+
+    elif sparse:
+        model, dx = read_function(par)
+
     else:
         model_all, dx = read_function(scene_file, smp_out=l1_resolution, rot_angle=rot_angle)
         # crop
@@ -114,24 +122,27 @@ def read_scene(par):
     model["wnd_norm"]   = np.sqrt(model["wnd_u"] ** 2 + model["wnd_v"] ** 2)
     model["wnd_dir"]    = np.arctan2(model["wnd_v"], model["wnd_u"])
     
-    # Filter land areas
-    tsc         = np.sqrt(model['tsc_u']**2 + model['tsc_v']**2)
-    tsc_mask    = tsc < 1e-6
-    model["wnd_u"][tsc_mask]    = np.nan
-    model["wnd_v"][tsc_mask]    = np.nan
-    model["wnd_norm"][tsc_mask] = np.nan
-    model["wnd_dir"][tsc_mask]  = np.nan
-    model["tsc_u"][tsc_mask]    = np.nan
-    model["tsc_v"][tsc_mask]    = np.nan
-    
+    # Filter land areas. Not for the sparse WV scene: its WW3 run has no currents
+    # and the imagettes are over the open ocean.
+    if not sparse:
+        tsc         = np.sqrt(model['tsc_u']**2 + model['tsc_v']**2)
+        tsc_mask    = tsc < 1e-6
+        model["wnd_u"][tsc_mask]    = np.nan
+        model["wnd_v"][tsc_mask]    = np.nan
+        model["wnd_norm"][tsc_mask] = np.nan
+        model["wnd_dir"][tsc_mask]  = np.nan
+        model["tsc_u"][tsc_mask]    = np.nan
+        model["tsc_v"][tsc_mask]    = np.nan
+
     # Mask values with wind speed less than 2
     wnd_mask                    = model["wnd_norm"] < 2
     model["wnd_u"][wnd_mask]    = np.nan
     model["wnd_v"][wnd_mask]    = np.nan
     model["wnd_norm"][wnd_mask] = np.nan
     model["wnd_dir"][wnd_mask]  = np.nan
-    model["tsc_u"][wnd_mask]    = np.nan
-    model["tsc_v"][wnd_mask]    = np.nan
+    if not sparse:  # sparse: NaN currents would spread to unrelated cells through the gradients
+        model["tsc_u"][wnd_mask]    = np.nan
+        model["tsc_v"][wnd_mask]    = np.nan
 
     # Project current to estimate roughly interior currents:
     model["ic_u"], model["ic_v"] = project_deep_currents(model["tsc_u"], model["tsc_v"])
@@ -168,7 +179,7 @@ def read_scene(par):
 
     # Store rotation of the scene as an azimuth angle of the 
     # S-1 grg vector in right-handed convention
-    if getattr(par,'model_reader') == 'swath':
+    if getattr(par,'model_reader') == 'swath' or sparse:
         phi_r = -model['rot_angle']
     else:
         phi_r = -rot_angle * np.pi/180 * np.ones_like(model['wnd_u'])
@@ -200,7 +211,13 @@ def read_scene(par):
         if getattr(par,'model_reader') == 'swath':
             model_out.attrs['track'] = int(getattr(par,'orbit_num'))
             model_out.attrs['ascending'] = int(getattr(par,'ascending'))
-            
+
+        elif sparse:
+            model_out.attrs['ascending'] = int(getattr(par,'ascending'))
+            model_out.attrs['station_file'] = scene_file
+            model_out['station'] = (('az','grg'), model['ws_station'],
+                                    {'long_name': 'station index in station_file, -1 if empty'})
+
         else:
             model_out.attrs['rot_angle'] = getattr(par,'rot_angle')
         

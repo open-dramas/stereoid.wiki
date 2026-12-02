@@ -6,7 +6,7 @@
 def _resample_model_data(observable: npt.NDArray, x_out: npt.NDArray, y_out: npt.NDArray) -> npt.NDArray
 ```
 
-Defined in [`stereoid/oceans/scene_preparation/read_scenarios.py`, line 96](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/scene_preparation/read_scenarios.py#L96)
+Defined in [`stereoid/oceans/scene_preparation/read_scenarios.py`, line 98](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/scene_preparation/read_scenarios.py#L98)
 
 Linearly resample the observable using dramas resampling function. This is an internal function meant to be used when reading model inputs.
 

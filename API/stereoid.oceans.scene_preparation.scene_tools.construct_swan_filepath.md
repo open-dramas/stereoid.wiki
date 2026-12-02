@@ -6,7 +6,7 @@
 def construct_swan_filepath(swan_path: str, swan_dir: str, sizeaz: Sequence = None, sizer: Sequence = None) -> str
 ```
 
-Defined in [`stereoid/oceans/scene_preparation/scene_tools.py`, line 331](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/scene_preparation/scene_tools.py#L331)
+Defined in [`stereoid/oceans/scene_preparation/scene_tools.py`, line 347](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/scene_preparation/scene_tools.py#L347)
 
 Constructs the path to the SWAN netCDF file.
 
@@ -27,11 +27,11 @@ The file name includes the boundaries of the azimuth and range coordinates if th
 
 Shortest route from the workflow entry point to this function.
 
-- **Forward model:** [`run_stereoid_fwd`](stereoid.oceans.run_scenario.run_stereoid_fwd) → [`construct_swan_filepath`](stereoid.oceans.scene_preparation.scene_tools.construct_swan_filepath)
+- **Forward model:** [`run_stereoid_fwd`](stereoid.oceans.run_scenario.run_stereoid_fwd) → [`prepare_wave_spectrum`](stereoid.oceans.scene_preparation.scene_tools.prepare_wave_spectrum) → [`construct_swan_filepath`](stereoid.oceans.scene_preparation.scene_tools.construct_swan_filepath)
 
 ## Called by
 
-- [`stereoid.oceans.run_scenario.run_stereoid_fwd`](stereoid.oceans.run_scenario.run_stereoid_fwd) — Run the configured forward model and write the requested L1 products.
+- [`stereoid.oceans.scene_preparation.scene_tools.prepare_wave_spectrum`](stereoid.oceans.scene_preparation.scene_tools.prepare_wave_spectrum) — Read the long-wave spectra and prepare them for the forward model.
 
 <details><summary>Show source</summary>
 

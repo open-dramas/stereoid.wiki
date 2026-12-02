@@ -6,7 +6,7 @@
 def resample_l1(data, osr)
 ```
 
-Defined in [`stereoid/oceans/forward_models/backscatter_doppler_tools.py`, line 999](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/forward_models/backscatter_doppler_tools.py#L999)
+Defined in [`stereoid/oceans/forward_models/backscatter_doppler_tools.py`, line 990](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/forward_models/backscatter_doppler_tools.py#L990)
 
 Upsample an L1 field in azimuth and ground range.
 

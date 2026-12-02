@@ -6,7 +6,7 @@
 def cut_scene(dic_model: dict, dx: float, sizeaz: list, sizer: list)
 ```
 
-Defined in [`stereoid/oceans/scene_preparation/scene_tools.py`, line 284](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/scene_preparation/scene_tools.py#L284)
+Defined in [`stereoid/oceans/scene_preparation/scene_tools.py`, line 300](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/scene_preparation/scene_tools.py#L300)
 
 Crop model fields to the configured azimuth and range extent.
 

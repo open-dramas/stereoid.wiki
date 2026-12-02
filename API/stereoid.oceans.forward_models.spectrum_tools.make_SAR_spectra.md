@@ -6,7 +6,7 @@
 def make_SAR_spectra(ws, model, obs_geo_trio, wn, par, k_r, fetch=None, progress_bar=True)
 ```
 
-Defined in [`stereoid/oceans/forward_models/spectrum_tools.py`, line 575](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/forward_models/spectrum_tools.py#L575)
+Defined in [`stereoid/oceans/forward_models/spectrum_tools.py`, line 577](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/forward_models/spectrum_tools.py#L577)
 
 Compute the requested SAR co-spectra, cross-spectra, MACS, and cutoff.
 
@@ -352,7 +352,10 @@ def make_SAR_spectra(
                                 # masked pixels do not contribute to the cell average
                                 if not valid_scene[ia, ja]:
                                     continue
-                                if 'lat' in ws.dims:
+                                if 'ws_station' in model:
+                                    # Sparse scene (spec_samp = [1, 1]): the cell's own station
+                                    E_temp = ws.efth.sel(station=model['ws_station'][ia, ja]).values
+                                elif 'lat' in ws.dims:
                                     E_temp = ws.efth.sel(lat=model['lat'][ia,ja], lon=model['lon'][ia,ja], method='nearest').values
                                 elif 'lat' in ws.coords:
                                     E_temp = interp(model['lat'][ia, ja].item(),model['lon'][ia, ja].item())
@@ -365,12 +368,16 @@ def make_SAR_spectra(
                 if spec_count == 0:
                     continue
                 E = E / spec_count
+                ws_dir_cell = ws_dir.values
+                if 'ws_station' in model:
+                    # rotate into the cell's radar frame (no wrap: the conversion uses the first direction step)
+                    ws_dir_cell = ws_dir_cell + np.degrees(model['rot_angle'][ic, jc])
                 S = spectral_conv.SWAN2Cartesian(
-                    E, 
-                    ws.freq.values, 
-                    ws_dir.values, 
+                    E,
+                    ws.freq.values,
+                    ws_dir_cell,
                     wn_grid["k_x"],
-                    wn_grid["k_y"], 
+                    wn_grid["k_y"],
                     wn_grid["dks"]
                 )
                 S[0, 0] = 0

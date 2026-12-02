@@ -6,7 +6,7 @@
 def read_fwd_config(fwd_config)
 ```
 
-Defined in [`stereoid/oceans/run_scenario.py`, line 584](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/run_scenario.py#L584)
+Defined in [`stereoid/oceans/run_scenario.py`, line 534](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/run_scenario.py#L534)
 
 Load and complete a forward-model configuration.
 
@@ -84,8 +84,14 @@ def read_fwd_config(fwd_config):
     setattr(par,'az_res',az_res_dct[getattr(par,'mode')])
     setattr(par,'grg_res',5)
     
+    # Sparse WV scene: one cell per imagette, so no averaging over cells
+    if getattr(par,'model_reader') == 'wv_mode_ifremer':
+        if list(getattr(par,'spec_samp')) != [1, 1]:
+            print('Warning: the wv_mode_ifremer reader needs spec_samp = [1, 1], overriding.')
+        setattr(par,'spec_samp',[1,1])
+
     # If wave mode, make sure sampling is correct
-    if getattr(par,'mode') == 'WM':
+    elif getattr(par,'mode') == 'WM':
         if np.abs((getattr(par,'sizer')[1] - getattr(par,'sizer')[0]) - 20e3) > 0.1:
             print('Warning: Wave mode selected but range extent does not match.')
             

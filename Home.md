@@ -25,6 +25,7 @@ The CLI and `RUN_SWB_MAIN.py` are alternate launchers. For a given workflow they
 Start from the templates under [`PAR/`](https://github.com/open-dramas/stereoid/tree/master/PAR):
 
 - [`fwd_params_template.cfg`](https://github.com/open-dramas/stereoid/blob/master/PAR/fwd_params_template.cfg)
+- [`fwd_params_wv_mode_ifremer_template.cfg`](https://github.com/open-dramas/stereoid/blob/master/PAR/fwd_params_wv_mode_ifremer_template.cfg) (Sentinel-1 wave mode imagettes)
 - [`inv_params_template.cfg`](https://github.com/open-dramas/stereoid/blob/master/PAR/inv_params_template.cfg)
 - [`lut_params_template.cfg`](https://github.com/open-dramas/stereoid/blob/master/PAR/lut_params_template.cfg)
 
@@ -32,6 +33,6 @@ Copy a template to a project directory that is not version-controlled, then repl
 
 ## Browse the API
 
-- **Forward model:** start at [`run_stereoid_fwd`](stereoid.oceans.run_scenario.run_stereoid_fwd) (133 documented functions)
-- **Inversion:** start at [`run_inversion`](stereoid.oceans.run_scenario.run_inversion) (54 documented functions)
+- **Forward model:** start at [`run_stereoid_fwd`](stereoid.oceans.run_scenario.run_stereoid_fwd) (137 documented functions)
+- **Inversion:** start at [`run_inversion`](stereoid.oceans.run_scenario.run_inversion) (60 documented functions)
 - [All API pages](API), grouped by module

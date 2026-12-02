@@ -6,7 +6,7 @@
 def add_fig_to_pdf(fig, max_width=200, max_height=500, dpi=150, left=0.01)
 ```
 
-Defined in [`stereoid/oceans/postprocessing.py`, line 1650](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/postprocessing.py#L1650)
+Defined in [`stereoid/oceans/postprocessing.py`, line 1704](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/postprocessing.py#L1704)
 
 Convert a Matplotlib figure to a ReportLab Image that fits inside max_width x max_height points, preserving the figure's aspect ratio.
 

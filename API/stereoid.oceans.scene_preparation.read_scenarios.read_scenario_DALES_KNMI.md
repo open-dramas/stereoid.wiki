@@ -6,7 +6,7 @@
 def read_scenario_DALES_KNMI(ncfile, smp_out=500, wind_adjustment_func=dummy_wind_adjustment, SST0=292, rot_angle=0, add_margin=22000.0)
 ```
 
-Defined in [`stereoid/oceans/scene_preparation/read_scenarios.py`, line 552](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/scene_preparation/read_scenarios.py#L552)
+Defined in [`stereoid/oceans/scene_preparation/read_scenarios.py`, line 660](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/scene_preparation/read_scenarios.py#L660)
 
 Read a KNMI DALES large-eddy-simulation wind scene.
 
