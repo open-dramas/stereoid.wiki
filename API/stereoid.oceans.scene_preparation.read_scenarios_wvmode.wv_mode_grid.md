@@ -6,11 +6,11 @@
 def wv_mode_grid(stations: xr.Dataset, ascending: bool, txpol: str, time_range=None) -> np.ndarray
 ```
 
-Defined in [`stereoid/oceans/scene_preparation/read_scenarios_wvmode.py`, line 27](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/scene_preparation/read_scenarios_wvmode.py#L27)
+Defined in [`stereoid/oceans/scene_preparation/read_scenarios_wvmode.py`, line 26](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/scene_preparation/read_scenarios_wvmode.py#L26)
 
 Station labels of the sparse WV scene, shape (n_rows, 2).
 
-Column 0 holds the wv1 imagettes and column 1 the wv2 imagettes of the selected pass direction and polarization (co-pol of `txpol`), each in time order. The shorter column is padded with -1.
+Column 0 holds the wv1 imagettes and column 1 the wv2 imagettes of the selected pass direction, polarization (co-pol of `txpol`) and, if given, time range [start, end), each in time order. The shorter column is padded with -1.
 
 ## Call path
 
@@ -30,8 +30,8 @@ def wv_mode_grid(stations: xr.Dataset, ascending: bool, txpol: str, time_range=N
     """Station labels of the sparse WV scene, shape (n_rows, 2).
 
     Column 0 holds the wv1 imagettes and column 1 the wv2 imagettes of the selected
-    pass direction and polarization (co-pol of ``txpol``), each in time order.
-    The shorter column is padded with -1.
+    pass direction, polarization (co-pol of ``txpol``) and, if given, time range
+    [start, end), each in time order. The shorter column is padded with -1.
     """
     sel = (stations.ascending.values.astype(bool) == bool(ascending)) & (stations.pol.values == 2 * txpol.lower())
     if time_range is not None:

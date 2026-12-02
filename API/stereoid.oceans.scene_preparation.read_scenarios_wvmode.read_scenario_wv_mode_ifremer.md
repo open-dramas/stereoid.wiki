@@ -6,13 +6,13 @@
 def read_scenario_wv_mode_ifremer(par) -> Tuple[dict, float]
 ```
 
-Defined in [`stereoid/oceans/scene_preparation/read_scenarios_wvmode.py`, line 78](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/scene_preparation/read_scenarios_wvmode.py#L78)
+Defined in [`stereoid/oceans/scene_preparation/read_scenarios_wvmode.py`, line 68](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/scene_preparation/read_scenarios_wvmode.py#L68)
 
 Sparse scene with one cell per Sentinel-1 wave mode imagette.
 
 Reads a WW3 station file (one station per S1 WV imagette, see `build_ww3_station_file.py`) and lays the selected imagettes out on an (n_rows, 2) grid: column 0 holds wv1, column 1 wv2. Unused cells are NaN and skipped by the forward model. The ground-range spacing between the two columns is chosen such that the geometry built from `inc_near` (the wv1 incidence) gives the wv2 incidence in column 1.
 
-Stations are selected by pass direction (`ascending`), polarization (co-pol of `txpol`) and optionally `wv_time_range`. `wv_mode_batches` splits the file into one run per day, pass direction and polarization.
+Stations are selected by UTC day (the day of `time`), pass direction (`ascending`) and polarization (co-pol of `txpol`). `wv_mode_batches` lists the runs that together cover the whole file.
 
 Each imagette is rotated into its own radar frame using its along-track heading: `rot_angle` is the heading (rad, clockwise from north), as for the swath reader, so that `wnd_u` is along ground range and `wnd_v` along azimuth. The WW3 spectrum of each cell is taken from the station `ws_station` and rotated by the same per-cell angle in the spectrum tools. The WW3 run has no currents.
 
@@ -34,7 +34,7 @@ Shortest route from the workflow entry point to this function.
 ## Calls
 
 - [`stereoid.instrument.radar_model.ObsGeo.radians`](stereoid.instrument.radar_model.ObsGeo.radians) — Checks if the class is instantiated with `degrees` set, potentially converts `dd` to radians and returns angle `dd`. The method only converts if we are working in degrees (`self.degrees` is set), in which case it is assumed that `dd` is passed in degrees.
-- [`stereoid.oceans.scene_preparation.read_scenarios_wvmode._wv_time_range`](stereoid.oceans.scene_preparation.read_scenarios_wvmode._wv_time_range) — Optional `wv_time_range = ['YYYY-MM-DDThh:mm', 'YYYY-MM-DDThh:mm']` (end exclusive).
+- [`stereoid.oceans.scene_preparation.read_scenarios_wvmode.wv_day`](stereoid.oceans.scene_preparation.read_scenarios_wvmode.wv_day) — UTC day selected by `time` (`%Y-%m-%dT%H:%M`) as [start, end).
 - [`stereoid.oceans.scene_preparation.read_scenarios_wvmode.wv_mode_grid`](stereoid.oceans.scene_preparation.read_scenarios_wvmode.wv_mode_grid) — Station labels of the sparse WV scene, shape (n_rows, 2).
 
 ## Called by
@@ -54,9 +54,9 @@ def read_scenario_wv_mode_ifremer(par) -> Tuple[dict, float]:
     is chosen such that the geometry built from ``inc_near`` (the wv1 incidence)
     gives the wv2 incidence in column 1.
 
-    Stations are selected by pass direction (``ascending``), polarization (co-pol of
-    ``txpol``) and optionally ``wv_time_range``. ``wv_mode_batches`` splits the
-    file into one run per day, pass direction and polarization.
+    Stations are selected by UTC day (the day of ``time``), pass direction
+    (``ascending``) and polarization (co-pol of ``txpol``). ``wv_mode_batches``
+    lists the runs that together cover the whole file.
 
     Each imagette is rotated into its own radar frame using its along-track heading:
     ``rot_angle`` is the heading (rad, clockwise from north), as for the swath reader,
@@ -91,9 +91,9 @@ def read_scenario_wv_mode_ifremer(par) -> Tuple[dict, float]:
     dx = float(qgeo.inc_to_gr(inc[1]) - qgeo.inc_to_gr(inc[0]))
 
     # Station layout
-    grid = wv_mode_grid(stations, ascending, txpol, _wv_time_range(par))
+    grid = wv_mode_grid(stations, ascending, txpol, wv_day(par))
     if not (grid >= 0).any():
-        raise ValueError("No WV stations selected (check ascending, txpol and wv_time_range)")
+        raise ValueError("No WV stations selected (check time, ascending and txpol)")
     if grid.shape[0] < 2:  # the spectrum tools need at least two azimuth rows
         grid = np.vstack([grid, np.full((1, grid.shape[1]), -1)])
     valid = grid >= 0
