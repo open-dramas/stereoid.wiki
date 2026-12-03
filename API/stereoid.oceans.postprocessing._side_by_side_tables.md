@@ -6,7 +6,7 @@
 def _side_by_side_tables(left_rows, right_rows)
 ```
 
-Defined in [`stereoid/oceans/postprocessing.py`, line 135](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/postprocessing.py#L135)
+Defined in [`stereoid/oceans/postprocessing.py`, line 138](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/postprocessing.py#L138)
 
 Two compact Parameter/Value tables placed next to each other, centred.
 

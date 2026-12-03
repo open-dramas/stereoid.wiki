@@ -38,6 +38,7 @@ Shortest route from the workflow entry point to this function.
 - [`stereoid.instrument.radar_model.RadarModel.sigma_dop`](stereoid.instrument.radar_model.RadarModel.sigma_dop) — Compute SNR driven Doppler uncertaity.
 - [`stereoid.instrument.radar_model.RadarModel.sigma_dop_dict`](stereoid.instrument.radar_model.RadarModel.sigma_dop_dict) — Compute SNR driven Doppler uncertaity.
 - [`stereoid.oceans.inversion.retrieval_tools.retrieval_3`](stereoid.oceans.inversion.retrieval_tools.retrieval_3) — Find per-pixel wind and inverse wave age by minimizing GMF residuals.
+- [`stereoid.oceans.postprocessing._wv_vignette_pages`](stereoid.oceans.postprocessing._wv_vignette_pages) — Report pages for a sparse Sentinel-1 wave mode run (`wv_mode_ifremer` reader).
 - [`stereoid.oceans.postprocessing.write_report_fwd`](stereoid.oceans.postprocessing.write_report_fwd) — Create a PDF summary report for a completed forward-model run.
 - [`stereoid.oceans.postprocessing.write_report_inv`](stereoid.oceans.postprocessing.write_report_inv) — Create a PDF summary report for a completed inversion run.
 - [`stereoid.oceans.scene_preparation.read_scenarios.read_scenario_California`](stereoid.oceans.scene_preparation.read_scenarios.read_scenario_California) — Read wind, surface-current, and ancillary fields from a California MAT file.

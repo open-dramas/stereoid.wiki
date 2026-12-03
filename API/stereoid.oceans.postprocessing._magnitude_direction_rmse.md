@@ -6,7 +6,7 @@
 def _magnitude_direction_rmse(true_u, true_v, est_u, est_v)
 ```
 
-Defined in [`stereoid/oceans/postprocessing.py`, line 126](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/postprocessing.py#L126)
+Defined in [`stereoid/oceans/postprocessing.py`, line 129](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/postprocessing.py#L129)
 
 RMSE of the vector magnitude (same units as input) and of the direction (degrees).
 

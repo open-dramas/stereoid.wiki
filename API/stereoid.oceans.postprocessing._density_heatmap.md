@@ -6,7 +6,7 @@
 def _density_heatmap(x, y, bins, rmse, ax=None, units='m/s')
 ```
 
-Defined in [`stereoid/oceans/postprocessing.py`, line 160](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/postprocessing.py#L160)
+Defined in [`stereoid/oceans/postprocessing.py`, line 163](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/postprocessing.py#L163)
 
 Plot y against x as a log-count 2D histogram with a small inset colorbar (bottom-right).
 

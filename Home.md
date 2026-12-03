@@ -33,6 +33,6 @@ Copy a template to a project directory that is not version-controlled, then repl
 
 ## Browse the API
 
-- **Forward model:** start at [`run_stereoid_fwd`](stereoid.oceans.run_scenario.run_stereoid_fwd) (137 documented functions)
+- **Forward model:** start at [`run_stereoid_fwd`](stereoid.oceans.run_scenario.run_stereoid_fwd) (141 documented functions)
 - **Inversion:** start at [`run_inversion`](stereoid.oceans.run_scenario.run_inversion) (60 documented functions)
 - [All API pages](API), grouped by module

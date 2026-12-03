@@ -1,6 +1,6 @@
 Every function, class and method reachable from the forward-model and inversion entry points has its own page, generated from its docstring.
 
-- **Forward model:** 137 entries, starting at [`run_harmony_fwd`](stereoid.cli.run_harmony_fwd), [`run_stereoid_fwd`](stereoid.oceans.run_scenario.run_stereoid_fwd)
+- **Forward model:** 141 entries, starting at [`run_harmony_fwd`](stereoid.cli.run_harmony_fwd), [`run_stereoid_fwd`](stereoid.oceans.run_scenario.run_stereoid_fwd)
 
 - **Inversion:** 60 entries, starting at [`run_harmony_inv`](stereoid.cli.run_harmony_inv), [`run_inversion`](stereoid.oceans.run_scenario.run_inversion)
 
@@ -153,6 +153,7 @@ Every function, class and method reachable from the forward-model and inversion 
 
 | Name | Summary | Workflows |
 | --- | --- | --- |
+| [`reconstruct_compressed_icsm`](stereoid.oceans.io.read_tools.reconstruct_compressed_icsm) | Opens ICSM NetCDF file and reconstructs symmetric SAR spectra. | Forward model |
 | [`read_lut`](stereoid.oceans.io.read_tools.read_lut) | Load the geophysical model function lookup table. | Inversion |
 | [`read_L1_xr`](stereoid.oceans.io.read_tools.read_L1_xr) | Load L1b observations and resample L1c fields onto their grid. | Inversion |
 
@@ -178,8 +179,9 @@ Every function, class and method reachable from the forward-model and inversion 
 | [`_side_by_side_tables`](stereoid.oceans.postprocessing._side_by_side_tables) | Two compact Parameter/Value tables placed next to each other, centred. | Inversion |
 | [`_density_heatmap`](stereoid.oceans.postprocessing._density_heatmap) | Plot y against x as a log-count 2D histogram with a small inset colorbar (bottom-right). | Inversion |
 | [`write_report_inv`](stereoid.oceans.postprocessing.write_report_inv) | Create a PDF summary report for a completed inversion run. | Inversion |
+| [`_wv_vignette_pages`](stereoid.oceans.postprocessing._wv_vignette_pages) | Report pages for a sparse Sentinel-1 wave mode run (`wv_mode_ifremer` reader). | Forward model |
 | [`write_report_fwd`](stereoid.oceans.postprocessing.write_report_fwd) | Create a PDF summary report for a completed forward-model run. | Forward model |
-| [`add_fig_to_pdf`](stereoid.oceans.postprocessing.add_fig_to_pdf) | Convert a Matplotlib figure to a ReportLab Image that fits inside max_width x max_height points, preserving the figure's aspect ratio. | Forward model · Inversion |
+| [`add_fig_to_pdf`](stereoid.oceans.postprocessing.add_fig_to_pdf) | Convert a Matplotlib figure to a ReportLab Image that fits inside max_width x max_height points, preserving the figure's aspect ratio. With `adjust=False` the figure keeps its own layout. | Forward model · Inversion |
 
 ## [stereoid.oceans.run_scenario](stereoid.oceans.run_scenario)
 
@@ -248,6 +250,13 @@ Every function, class and method reachable from the forward-model and inversion 
 | [`rot_vect`](stereoid.oceans.visualization.geo_plot.rot_vect) | Rotate 2-D vector components by the track heading for map display. | Forward model · Inversion |
 | [`geoplot`](stereoid.oceans.visualization.geo_plot.geoplot) | Plot one variable of a swath dataset on a map. | Forward model · Inversion |
 | [`geoquiver`](stereoid.oceans.visualization.geo_plot.geoquiver) | :param d: :param geo: :param figsize: ... :param vmin: minimum value shown :param vmax: idem :param cmap: colormap, if None it chooses soemthing :param pproj: map projection used :return: | Forward model · Inversion |
+
+## [stereoid.oceans.visualization.wave_spectra_plot](stereoid.oceans.visualization.wave_spectra_plot)
+
+| Name | Summary | Workflows |
+| --- | --- | --- |
+| [`plot_polar_efth`](stereoid.oceans.visualization.wave_spectra_plot.plot_polar_efth) | Creates a polar plot from an xarray dataset with variable 'efth', using 'freq' as radial and 'dir' as azimuthal dimension. | Forward model |
+| [`_compute_bin_edges`](stereoid.oceans.visualization.wave_spectra_plot._compute_bin_edges) | Helper to compute bin edges from center values. | Forward model |
 
 ## [stereoid.oceans.waves.high_resolution_var](stereoid.oceans.waves.high_resolution_var)
 

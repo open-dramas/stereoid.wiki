@@ -6,7 +6,7 @@
 def write_report_inv(params_inv, params_fwd)
 ```
 
-Defined in [`stereoid/oceans/postprocessing.py`, line 188](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/postprocessing.py#L188)
+Defined in [`stereoid/oceans/postprocessing.py`, line 191](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/postprocessing.py#L191)
 
 Create a PDF summary report for a completed inversion run.
 
@@ -35,7 +35,7 @@ Shortest route from the workflow entry point to this function.
 - [`stereoid.oceans.postprocessing._magnitude_direction_rmse`](stereoid.oceans.postprocessing._magnitude_direction_rmse) — RMSE of the vector magnitude (same units as input) and of the direction (degrees).
 - [`stereoid.oceans.postprocessing._mission_config_table`](stereoid.oceans.postprocessing._mission_config_table) — Build a report table from the mission settings selected by `params_fwd`.
 - [`stereoid.oceans.postprocessing._side_by_side_tables`](stereoid.oceans.postprocessing._side_by_side_tables) — Two compact Parameter/Value tables placed next to each other, centred.
-- [`stereoid.oceans.postprocessing.add_fig_to_pdf`](stereoid.oceans.postprocessing.add_fig_to_pdf) — Convert a Matplotlib figure to a ReportLab Image that fits inside max_width x max_height points, preserving the figure's aspect ratio.
+- [`stereoid.oceans.postprocessing.add_fig_to_pdf`](stereoid.oceans.postprocessing.add_fig_to_pdf) — Convert a Matplotlib figure to a ReportLab Image that fits inside max_width x max_height points, preserving the figure's aspect ratio. With `adjust=False` the figure keeps its own layout.
 - [`stereoid.oceans.scene_preparation.scene_tools.read_scene`](stereoid.oceans.scene_preparation.scene_tools.read_scene) — Read, align, and derive fields for the configured input scene.
 - [`stereoid.oceans.visualization.geo_plot.geoplot`](stereoid.oceans.visualization.geo_plot.geoplot) — Plot one variable of a swath dataset on a map.
 - [`stereoid.oceans.visualization.geo_plot.geoquiver`](stereoid.oceans.visualization.geo_plot.geoquiver) — :param d: :param geo: :param figsize: ... :param vmin: minimum value shown :param vmax: idem :param cmap: colormap, if None it chooses soemthing :param pproj: map projection used :return:

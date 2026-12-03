@@ -3,12 +3,12 @@
 *function* · **Workflows:** Forward model · Inversion
 
 ```python
-def add_fig_to_pdf(fig, max_width=200, max_height=500, dpi=150, left=0.01)
+def add_fig_to_pdf(fig, max_width=200, max_height=500, dpi=150, left=0.01, adjust=True)
 ```
 
-Defined in [`stereoid/oceans/postprocessing.py`, line 1704](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/postprocessing.py#L1704)
+Defined in [`stereoid/oceans/postprocessing.py`, line 1889](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/postprocessing.py#L1889)
 
-Convert a Matplotlib figure to a ReportLab Image that fits inside max_width x max_height points, preserving the figure's aspect ratio.
+Convert a Matplotlib figure to a ReportLab Image that fits inside max_width x max_height points, preserving the figure's aspect ratio. With `adjust=False` the figure keeps its own layout.
 
 ## Call path
 
@@ -19,25 +19,28 @@ Shortest route from the workflow entry point to this function.
 
 ## Called by
 
+- [`stereoid.oceans.postprocessing._wv_vignette_pages`](stereoid.oceans.postprocessing._wv_vignette_pages) — Report pages for a sparse Sentinel-1 wave mode run (`wv_mode_ifremer` reader).
 - [`stereoid.oceans.postprocessing.write_report_fwd`](stereoid.oceans.postprocessing.write_report_fwd) — Create a PDF summary report for a completed forward-model run.
 - [`stereoid.oceans.postprocessing.write_report_inv`](stereoid.oceans.postprocessing.write_report_inv) — Create a PDF summary report for a completed inversion run.
 
 <details><summary>Show source</summary>
 
 ```python
-def add_fig_to_pdf(fig, max_width=200, max_height=500, dpi=150, left=0.01):
+def add_fig_to_pdf(fig, max_width=200, max_height=500, dpi=150, left=0.01, adjust=True):
     """
     Convert a Matplotlib figure to a ReportLab Image that fits inside
     max_width x max_height points, preserving the figure's aspect ratio.
+    With ``adjust=False`` the figure keeps its own layout.
     """
     # Save figure to in-memory buffer
     buf = io.BytesIO()
-    fig.subplots_adjust(
-        left=left,
-        right=0.8,  # space for colorbar / labels
-        bottom=0.1, # space for x-axis ticks
-        top=0.95     # space for title / top labels
-    )
+    if adjust:
+        fig.subplots_adjust(
+            left=left,
+            right=0.8,  # space for colorbar / labels
+            bottom=0.1, # space for x-axis ticks
+            top=0.95     # space for title / top labels
+        )
     if fig.axes and hasattr(fig.axes[0], 'gridlines'):
         map_axis = fig.axes[0]
         _, y0, _, axis_height = map_axis.get_position().bounds

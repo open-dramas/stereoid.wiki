@@ -6,7 +6,7 @@
 def _mission_config_table(mission_config_file, params_fwd, doc, styles)
 ```
 
-Defined in [`stereoid/oceans/postprocessing.py`, line 68](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/postprocessing.py#L68)
+Defined in [`stereoid/oceans/postprocessing.py`, line 71](https://github.com/open-dramas/stereoid/blob/master/stereoid/oceans/postprocessing.py#L71)
 
 Build a report table from the mission settings selected by `params_fwd`.
 
